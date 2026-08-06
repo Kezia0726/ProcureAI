@@ -73,7 +73,11 @@ export default function ConsoleInput({ onParsed, onPipelineStart, isRunning }) {
       setParseResult(data.data);
       onParsed?.(data.data);
     } catch (err) {
-      setError(err.response?.data?.error || 'Parsing failed. Check your server connection.');
+      const serverErr = err.response?.data?.error;
+      const errorMsg = typeof serverErr === 'object'
+        ? (serverErr.message || JSON.stringify(serverErr))
+        : (serverErr || err.message || 'Parsing failed. Check your server connection.');
+      setError(errorMsg);
     } finally {
       setIsParsing(false);
     }
