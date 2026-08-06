@@ -83,43 +83,85 @@ function getMockFallbackResponse({ systemPrompt, userPrompt, responseSchema }) {
   if (promptLower.includes('vendor_profiler') || promptLower.includes('historical profiler')) {
     const isAWS = promptLower.includes('aws') || promptLower.includes('cloud') || promptLower.includes('infra');
     if (isAWS) {
-      return [
-        {
-          name: 'Amazon Web Services (Direct)',
-          performance_rating: 4.9,
-          delivery_sla_compliance: 99.9,
-          historical_price_delta: 0,
-          preferred_status: true,
-          notes: 'Standard primary vendor. Excellent uptime and enterprise support SLA compliance.'
-        },
-        {
-          name: 'SHI International Corp (Reseller)',
-          performance_rating: 4.6,
-          delivery_sla_compliance: 98.2,
-          historical_price_delta: -2.5,
-          preferred_status: false,
-          notes: 'Reseller partner. Offering 2.5% incentive discount but adds billing layer.'
-        }
-      ];
+      return {
+        vendors: [
+          {
+            vendor_name: 'Amazon Web Services (Direct)',
+            performance_rating: 4.9,
+            delivery_sla_pct: 99.9,
+            avg_historical_price: 3600,
+            price_variance_pct: 0,
+            total_past_contracts: 12,
+            preferred_vendor: true,
+            volume_discount_available: true,
+            estimated_quote: 287500,
+            contact_email: 'enterprise@aws.amazon.com',
+            strengths: ['Direct cloud partner SLA', 'High historical uptime'],
+            weaknesses: ['Rigid payment terms'],
+            overall_rank: 1,
+            category_expertise: 'Cloud Computing'
+          },
+          {
+            vendor_name: 'SHI International Corp (Reseller)',
+            performance_rating: 4.6,
+            delivery_sla_pct: 98.2,
+            avg_historical_price: 3500,
+            price_variance_pct: -2.5,
+            total_past_contracts: 4,
+            preferred_vendor: false,
+            volume_discount_available: false,
+            estimated_quote: 280300,
+            contact_email: 'cloud-sales@shi.com',
+            strengths: ['Extended discount pricing option'],
+            weaknesses: ['Secondary reseller support layer'],
+            overall_rank: 2,
+            category_expertise: 'IT Reseller'
+          }
+        ],
+        sourcing_summary: 'AWS Direct provides standard SLAs. SHI offers slight cost savings as reseller.',
+        recommended_vendor: 'Amazon Web Services (Direct)',
+        market_price_range: { min: 280000, max: 290000, avg: 285000 }
+      };
     } else {
-      return [
-        {
-          name: 'Apple Business (Direct)',
-          performance_rating: 4.8,
-          delivery_sla_compliance: 96.5,
-          historical_price_delta: 0,
-          preferred_status: true,
-          notes: 'Direct primary supplier. In-warranty hardware replacement SLA active.'
-        },
-        {
-          name: 'CDW Logistics',
-          performance_rating: 4.7,
-          delivery_sla_compliance: 97.8,
-          historical_price_delta: -1.8,
-          preferred_status: true,
-          notes: 'Corporate reseller partner. Often has bulk inventory ready for rapid shipping.'
-        }
-      ];
+      return {
+        vendors: [
+          {
+            vendor_name: 'Apple Business (Direct)',
+            performance_rating: 4.8,
+            delivery_sla_pct: 96.5,
+            avg_historical_price: 3770,
+            price_variance_pct: 0,
+            total_past_contracts: 22,
+            preferred_vendor: true,
+            volume_discount_available: true,
+            estimated_quote: 94250,
+            contact_email: 'business@apple.com',
+            strengths: ['OEM direct support benefits', 'Active AppleCare+ Enterprise warranty'],
+            weaknesses: ['Zero price room on standard specs'],
+            overall_rank: 1,
+            category_expertise: 'Hardware OEM'
+          },
+          {
+            vendor_name: 'CDW Logistics',
+            performance_rating: 4.7,
+            delivery_sla_pct: 97.8,
+            avg_historical_price: 3700,
+            price_variance_pct: -1.8,
+            total_past_contracts: 15,
+            preferred_vendor: true,
+            volume_discount_available: true,
+            estimated_quote: 92550,
+            contact_email: 'logistics-team@cdw.com',
+            strengths: ['Immediate bulk inventory readiness', 'Reseller flexibility'],
+            weaknesses: ['Warranty passes through third party'],
+            overall_rank: 2,
+            category_expertise: 'IT Logistics'
+          }
+        ],
+        sourcing_summary: 'Apple Business direct provides optimal enterprise protection. CDW logistics offers faster delivery timeframe.',
+        recommended_vendor: 'Apple Business (Direct)',
+        market_price_range: { min: 920000, max: 96000, avg: 94000 }
+      };
     }
   }
 

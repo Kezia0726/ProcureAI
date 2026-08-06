@@ -15,7 +15,7 @@ const crypto = require('crypto');
  * @returns {string} Hex-encoded SHA-256 hash
  */
 function sha256Hash(data) {
-  const normalized = JSON.stringify(data, Object.keys(data).sort());
+  const normalized = JSON.stringify(data);
   return crypto.createHash('sha256').update(normalized, 'utf8').digest('hex');
 }
 
