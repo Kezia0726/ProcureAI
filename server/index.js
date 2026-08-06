@@ -19,8 +19,26 @@ const PORT = process.env.PORT || 5000;
 // MIDDLEWARE
 // ─────────────────────────────────────────────
 
+const allowedOrigins = [
+  process.env.CLIENT_ORIGIN,
+  'http://localhost:5173'
+].filter(Boolean);
+
 app.use(cors({
-  origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
+  origin: function (origin, callback) {
+    // Allow requests with no origin (like mobile apps, curl, or server-to-server)
+    if (!origin) return callback(null, true);
+
+    const isVercel = origin.endsWith('.vercel.app') || origin.includes('vercel.app');
+    const isLocal = origin.startsWith('http://localhost:');
+
+    if (isVercel || isLocal || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      console.warn(`[CORS] Request from blocked origin: ${origin}`);
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization', 'Cache-Control'],
