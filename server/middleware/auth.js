@@ -7,18 +7,25 @@ const jwt = require('jsonwebtoken');
 
 const JWT_SECRET = process.env.JWT_SECRET || 'fallback-dev-secret-change-in-production';
 
+// Default guest user — used when no auth token is provided (demo mode)
+const GUEST_USER = {
+  id: 'guest-00000000-0000-0000-0000-000000000001',
+  email: 'guest@procureguard.ai',
+  role: 'procurement_officer',
+  department: 'Enterprise',
+};
+
 /**
  * Middleware: Verify JWT Bearer token.
- * Attaches decoded user payload to req.user.
+ * Falls back to guest user if no token is provided (demo / no-auth mode).
  */
 function verifyToken(req, res, next) {
   const authHeader = req.headers.authorization;
 
+  // No token → guest mode
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
-    return res.status(401).json({
-      success: false,
-      error: 'Authorization required. Provide a valid Bearer token.',
-    });
+    req.user = GUEST_USER;
+    return next();
   }
 
   const token = authHeader.split(' ')[1];
@@ -28,10 +35,9 @@ function verifyToken(req, res, next) {
     req.user = decoded;
     next();
   } catch (err) {
-    if (err.name === 'TokenExpiredError') {
-      return res.status(401).json({ success: false, error: 'Token expired. Please log in again.' });
-    }
-    return res.status(401).json({ success: false, error: 'Invalid token.' });
+    // Invalid / expired token → fall back to guest
+    req.user = GUEST_USER;
+    next();
   }
 }
 

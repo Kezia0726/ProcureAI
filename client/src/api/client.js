@@ -23,18 +23,12 @@ apiClient.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// Handle auth errors globally
+// Handle errors globally
 apiClient.interceptors.response.use(
   (response) => response,
-  (error) => {
-    if (error.response?.status === 401) {
-      localStorage.removeItem('procureguard_token');
-      localStorage.removeItem('procureguard_user');
-      window.location.href = '/login';
-    }
-    return Promise.reject(error);
-  }
+  (error) => Promise.reject(error)
 );
+
 
 // ── Auth API ──────────────────────────────────
 export const authAPI = {
